@@ -19,11 +19,13 @@ public class ScriptExporter : IAssetExporter
 			FullyQualifiedTypeNames = configuration.ExportSettings.ScriptTypesFullyQualified,
 		};
 		ExportMode = configuration.ExportSettings.ScriptExportMode;
+		AssembliesToSaveAsDlls = configuration.ExportSettings.AssembliesToSaveAsDlls;
 		ReferenceAssemblyDictionary = ReferenceAssemblies.GetReferenceAssemblies(AssemblyManager, configuration.Version);
 	}
 
 	public IAssemblyManager AssemblyManager { get; }
 	public ScriptExportMode ExportMode { get; }
+	public IReadOnlyList<string> AssembliesToSaveAsDlls { get; }
 	internal ScriptDecompiler Decompiler { get; }
 	internal Dictionary<string, UnityGuid> ReferenceAssemblyDictionary { get; }
 	private bool HasDecompiled { get; set; } = false;
@@ -78,6 +80,10 @@ public class ScriptExporter : IAssetExporter
 		if (ReferenceAssemblyDictionary.ContainsKey(assemblyName))
 		{
 			return AssemblyExportType.Skip;
+		}
+		else if (AssembliesToSaveAsDlls.Contains(assemblyName))
+		{
+			return AssemblyExportType.Save;
 		}
 		else if (!AssemblyManager.IsSet)
 		{

@@ -25,6 +25,11 @@ public sealed record class ExportSettings
 	public ScriptExportMode ScriptExportMode { get; set; } = ScriptExportMode.Hybrid;
 
 	/// <summary>
+	/// Assembly names that should be saved as DLLs rather than decompiled, even when <see cref="ScriptExportMode"/> is <see cref="ScriptExportMode.Decompiled"/>.
+	/// </summary>
+	public IReadOnlyList<string> AssembliesToSaveAsDlls { get; set; } = [];
+
+	/// <summary>
 	/// The C# language version of decompiled scripts.
 	/// </summary>
 	public ScriptLanguageVersion ScriptLanguageVersion { get; set; } = ScriptLanguageVersion.AutoSafe;
